@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "notes": "Require a phrase from each independent concept group in any order. A source line must cover all anchor groups. Return the strongest qualifying line per source. Avoid ambiguous single syllables, whole-query synonyms and test answers.",
+  "line_evidence": 1,
+  "groups": {
+    "team": [
+      "doi ngu",
+      "doi nhan vien",
+      "nhom",
+      "agent",
+      "bot",
+      "nhan vien",
+      "tro ly",
+      "cong su",
+      "reviewer",
+      "implementer"
+    ],
+    "restore": [
+      "phuc hoi",
+      "khoi phuc",
+      "dung lai",
+      "tao lai",
+      "cai lai",
+      "thiet lap lai",
+      "tai tao",
+      "khoi tao lai",
+      "sang may moi",
+      "may moi",
+      "cai moi",
+      "dung moi"
+    ],
+    "environment": [
+      "moi truong",
+      "nen tang",
+      "may moi",
+      "cai lai",
+      "cai dat",
+      "hermes",
+      "workspace",
+      "he thong",
+      "thiet bi"
+    ],
+    "write-access": [
+      "quyen ghi",
+      "ghi vao nao",
+      "ghi tri nho",
+      "ghi so",
+      "ghi"
+    ],
+    "memory": [
+      "bo nao",
+      "nao chung",
+      "bo nho",
+      "tri nho",
+      "memory",
+      "kho tri thuc",
+      "brain"
+    ],
+    "deletion": [
+      "xoa",
+      "xoa bo",
+      "xoa du lieu",
+      "xoa note",
+      "xoa moc",
+      "don dep"
+    ],
+    "deletion-target": [
+      "du lieu",
+      "note",
+      "bo nao",
+      "tri nho",
+      "brain",
+      "kho tri thuc",
+      "repo"
+    ],
+    "data-loss": [
+      "mat du lieu",
+      "mat tien"
+    ],
+    "ask": [
+      "hoi",
+      "xin phep",
+      "hoi truoc"
+    ],
+    "writer-role": [
+      "coordinator ghi",
+      "mot coordinator ghi",
+      "nhan vien chi de xuat",
+      "chi de xuat",
+      "de xuat"
+    ]
+  },
+  "topics": [
+    {
+      "id": "restore-team",
+      "label": "Restore the agent team after switching machines or reinstalling",
+      "required_any_groups": [
+        "team",
+        "restore"
+      ],
+      "anchor_groups": [
+        "team",
+        "restore",
+        "environment"
+      ],
+      "route": [
+        "brain/continuity/"
+      ]
+    },
+    {
+      "id": "write-memory",
+      "label": "Who can write to shared memory",
+      "required_any_groups": [
+        "write-access",
+        "memory"
+      ],
+      "anchor_groups": [
+        "write-access",
+        "writer-role"
+      ],
+      "route": [
+        "brain/rules.md"
+      ]
+    },
+    {
+      "id": "deletion",
+      "label": "Ask before deleting notes, repositories or other data",
+      "required_any_groups": [
+        "deletion",
+        "deletion-target"
+      ],
+      "anchor_groups": [
+        "data-loss",
+        "ask"
+      ],
+      "route": [
+        "brain/rules.md"
+      ]
+    }
+  ]
+}
